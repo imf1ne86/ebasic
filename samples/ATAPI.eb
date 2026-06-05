@@ -1,0 +1,84 @@
+REM Finding ATAPI devices for the IDE1-Master, IDE1-Slave, IDE2-Master, IDE2-Slave
+PRINT "This sample outputs successivly all the information about the ATAPI devices for"
+PRINT 13
+PRINT "the IDE1-Master, IDE1-Slave, IDE2-Master and IDE2-Slave. The data are given in"
+PRINT 13
+PRINT "the binary code, but the user can understand 'em."
+PRINT "All rights belong to Efremov A. V. (C)"
+KEY
+LET A,160
+LET C,496
+GOSUB 20
+LET A,176
+GOSUB 20
+LET A,160
+LET C,368
+GOSUB 20
+LET A,176
+GOSUB 20
+END
+CLS
+PRINT "The device IDE"
+COMPARE C=496
+IF TRUE 26
+PRINT "2"
+GOTO 27
+PRINT "1"
+PRINT "-"
+COMPARE A=160
+IF TRUE 32
+PRINT "Slave"
+GOTO 33
+PRINT "Master"
+PRINT " is going to be tested now: press a symbol key..."
+KEY
+CLS
+SEGMENT DATA 47104
+PUSH D
+LET D, -2
+PUSH B
+LET B,C
+LOOP 5
+INC B
+OUT B,0
+LOOPEND 42
+INC B
+OUT B,A
+INC B
+OUT B,161
+PUSH A
+IN A,B
+COMPARE A<128
+IF FALSE 50
+TEST A,6
+IF FALSE 81
+TEST A,5
+IF TRUE 81
+TEST A,0
+IF TRUE 81
+POP B
+LOOP 256
+INW A,C
+MKI ST1,A
+PUSH A
+MID ST2,ST1,2,2
+CHR ST3,0
+CONCAT ST2,ST3
+CVI A,ST2
+ADD D,2
+POKE D,A
+MID ST2,ST1,1,1
+CHR ST3,0
+CONCAT ST2,ST3
+CVI A,ST2
+ADD D,2
+POKE D,A
+POP A
+LOOPEND 61
+POP D
+KEY
+RETURN
+PRINT 13
+PRINT "The given device hasn't been found."
+PRINT 13
+GOTO 79

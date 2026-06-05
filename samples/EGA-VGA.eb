@@ -1,0 +1,48 @@
+REM Verifying EGA, VGA
+LET B,948
+GOSUB 40
+COMPARE A=255
+IF FALSE 15
+LET B,980
+GOSUB 40
+COMPARE A=255
+IF FALSE 17
+PRINT "No EGA-compatible videoadapter has been found in the system."
+PRINT 13
+PRINT "All rights of this sample belong to Efremov A. V. (C)"
+PRINT 13
+END
+LET C,0
+GOTO 18
+LET C,1
+OUT 974,8
+IN A,975
+OUT 974,8
+OUT 975,1
+OUT 974,8
+IN D,975
+OUT 974,8
+OUT 975,A
+PRINT "There is a "
+COMPARE D=1
+IF TRUE 31
+PRINT "EGA"
+GOTO 32
+PRINT "VGA or VGA-compatible"
+PRINT ", "
+COMPARE C=0
+IF TRUE 37
+PRINT "color"
+GOTO 38
+PRINT "monochrome"
+PRINT "."
+GOTO 11
+OUT B,15
+PUSH B
+INC B
+IN A,B
+OUT B,100
+OUT B,A
+IN A,B
+POP B
+RETURN

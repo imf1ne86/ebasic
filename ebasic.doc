@@ -1,0 +1,577 @@
+                   Documentation to "Easy BASIC"
+
+                             Preface
+
+       Here is  a  motherfucking  interpretative  language,
+that is called "Easy BASIC".  It is one of the versions  of
+the very  popular  language "BASIC".  The following version
+was created by Efremov A. V. in Russia, Novosibirsk in 2002.
+       The given documentation is going to explain,  how to
+use dis program.
+
+                        Introduction
+
+        This "BASIC"  does  not have any functions.  It has
+only operators for using.
+       "Easy BASIC" has some  common  characters  with  the
+language "Assembler"  and  other  versions  of the language
+"BASIC". But it also has its own things.  It is recommended
+to use in the emulation of MS-DOS.
+
+                           Operators
+
+       1. PRINT "text" -  outputs  a  text,  given  in  the
+quotation marks,  on  a screen without them.  The cursor is
+not located on the next row.
+       2. PRINT  number  -  outputs  an  ASCII-code  onto a
+screen without relocating of a cursor on the next row.
+       3. PRINT  numerical_value  -  outputs the meaning of
+the following  numerical  value  without  relocating  of  a
+cursor on the next row.
+       4. WRITE "text" - does the same as  "PRINT  "text"",
+but the first one also locates a cursor on the next row.
+       5. CLS - cleans a screen and sets a  cursor  on  the
+first its position (left upper corner).
+       6. KEY - waits,  while a user presses any symbol key
+on a keyboard.
+       7. TIME   number_or_numerical_value   -   delays   a
+programme's execution on the pointed time.
+       8. GOTO number_or_numerical_value - changes a  label
+of the next command, that was going to be executed.
+       9. LIST - outputs a list of all the commands of  the
+following program.
+       10. CLEAR - clears  an  operative  memory  from  the
+following programme, that it contains.
+       11. RUN - runs the loaded into an  operative  memory
+programme.
+       12. YES-NO - stops a programme  and  waits  for  the
+choosing by a user any of answers:  "Yes" or "No". The user
+should press a key "Y" or "<Enter>"  to  choose  an  answer
+"Yes", else  he'd  press  a key "N" or "<Esc>" in the other
+way.
+       13. SHOW  number1,number2 - shows all the lines of a
+program from number1 to number2.
+       14. NOP  -  does  nothing,  just  goes  to  the next
+operator, that's after it.
+       15.                                            SOUND
+number1_or_numerical_value1,number2_or_numerical_value2   -
+makes a  sound  with  a  frequency,  pointed  in  the first
+parameter (a whole number in the diapason [37;  32767] Hz),
+with a period, pointed in the second one (a whole number in
+[0; 65535] tacts (there are about 18.2065  tacts  in  every
+second, if the quartz generator works normally)).
+       16. IF TRUE number_or_numerical_value - goes to  the
+pointed label,  if  the answer,  that has been before,  has
+been true (there is a flag of  condition  in  the  language
+"Easy BASIC",  that has the meaning (-1), if there is true,
+otherwise it has the meaning 0 (there's false)).
+       17. IF  FALSE  number_or_numerical_value  - does the
+same as "IF TRUE",  but when a  flag  of  condition  has  0
+(false).
+       18. END - ends a programme.
+       19. BEEP   -  generates  a  sound  signal  with  the
+frequency 800 Hz and a period of 0.25 seconds.
+       20.                                           LOCATE
+number1_or_numerical_value1,number2_or_numerical_value2   -
+sets a  cursor  onto  the  following  row (parameter 1) and
+column (parameter 2) on a screen.
+       21. GOSUB  number_or_numerical_value  -  calls out a
+sub-programme with the pointed number of a label.
+       22. RETURN   [number_or_numerical_value]  -  returns
+from the called out sub-programme.  If there is no  pointed
+label, the  control  is  given  to the next label after the
+last having been used "GOSUB".
+       23. LINE number - addresses to the label for editings.
+       24. REM [remarks] - makes any remarks in the  user's
+program. They don't change a work of it.
+       25. DATE - outputs  a  date  for  the  user  in  the
+editing mode.
+       26. LABEL number1,number2 - begins to write the next
+operators in  a file to the operative memory from the label
+in number1 to the label in number2.  This command can't  be
+used by a user: it's used by the interpretator itself, when
+it reads a file with the user's  programme.  Don't  use  it
+anywhere in the editing mode, but only in files.
+       27. LOAD file_name - loads a file  with  the  user's
+program into the memory.
+       28. SAVE file_name - remove  a  programme  from  the
+memory to the file (the memory is cleared).
+       29. LOOP  number_or_numerical_value  -  points,  how
+many times a cycle will be repeated,  which is ended by the
+operator "LOOPEND".
+       30. LOOPEND   number_or_numerical_value  -  gives  a
+control on the label and repeats all  the  operators  in  a
+cycle. A  control  must  be returned to this operator again
+then, after all the given operators have been  executed.  A
+cycle is executed no more, than pointed in "LOOP" times.
+       31. LET  numerical_value1,number_or_numerical_value2
+- appropriates  the second numerical parameter to the first
+one.
+       32. MUL  numerical_value1,number_or_numerical_value2
+- multiplies the  first  and  second  parameters  and  then
+appropriates the result to the first one.
+       33. DIV  numerical_value1,number_or_numerical_value2
+- divides  the  firts  parameter  on  the  second  one  and
+appropriates the result to the first one.
+       34. ADD  numerical_value1,number_or_numerical_value2
+- adds the first and second parameters and appropriates the
+result to the first one.
+       35. SUB  numerical_value1,number_or_numerical_value2
+- subtracts  the  second  parameter  from the first one and
+appropriates the result to the first one.
+       36.COMPARE
+numerical_value1=or>or<number_or_numerical_value2         -
+compares two parameters,  using one of the signs ("=", ">",
+"<"), and gives the meaning to a flag of condition.
+       37. COMPARE                                      NOT
+numerical_value1=or>or<number_or_numerical_value2 -    does
+the same as "COMPARE",  but gives the opposite meaning to a
+flag of condition.
+       38. PLAY literal_constant - plays the music, that is
+coded in a literal constant.
+       39. INPUT  numerical_value  -  stops  a  program and
+waits, while a user inputs the meaning of a value from    a
+keyboard.
+       40. DIR [path] - shows the content of the pointed or
+following path on a disk.
+       41. EXIT - finishes the work with the  interpretator
+"Easy BASIC".
+       42. DEL number1,number2 - deletes all the lines of a
+program, beginning  from the label in number1 and ending to
+the label in number2.
+       43. SQR numerical_value - finds a square root in the
+value and appropriates the meaning to it.
+       44. SIN numerical_value - finds a sine  in the value
+(in degrees) and appropriates the meaning to it.
+       45. COS  numerical_value  -  finds  a  cosine in the
+value and appropriates the meaning to it.
+       46. TAN  numerical_value  -  finds  a tangent in the
+value and appropriates the meaning to it.
+       47. ABS  numerical_value - finds an absolute meaning
+in the value and appropriates the meaning to it.
+       48. INT  numerical_value - finds a whole part in the
+value and appropriates the meaning to it.
+       49. EXP  numerical_value  - executes the exponential
+function with the  numerical  value  and  appropriates  the
+meaning to dis value.
+       50. MEM - shows a free size of an operative memory.
+       51. INC  numerical_value  -  makes an increment of a
+value by 1.
+       52. DEC  numerical_value  -  makes  a decrement of a
+value by 1.
+       53. EVEN  numerical_value - determines,  whether the
+following meaning of a value is even or not,  and then sets
+a flag of condition in "true" or "false", accordingly.
+       54. ODD numerical_value -  determines,  whether  the
+following meaning of a value is odd or not, and then sets a
+flag of condition in "true" or "false", accordingly.
+       55. MOD numerical_value1,number_or_numerical_number2
+- divides one meaning by another,  roundin' real values  to
+integers, if it is required, and then returns the remainder.
+       56. SET TRUE - sets a flag of condition into "true".
+       57. SET  FALSE  -  sets  a  flag  of  condition into
+"false".
+       58. NEG numerical_value - multiplies a value on (-1)
+and returns the meaning to it.
+       59. NOT  numerical_value - makes an inversion with a
+value and then gives it a meaning.
+       60. PUSH  numerical_value  -  stores  the  following
+value's meaning in the special value's  background  memory.
+This meaning  can  be  restored  at any time,  whenever the
+programme needs.
+       61. POP  numerical_value  - restores the last stored
+meaning from the special value's background memory for  the
+pointed out value.
+       62.                                         DIVIDING
+numerical_value1,number_or_numerical_value2 -      defines,
+whether one number divides integerally by  another  or  not
+and then  sets  the  corresponding  meaning  of  a  flag of
+condition.
+       63. XCHG     numerical_value1,numerical_value2     -
+exchanges the meanings of two variables between 'em.
+       64. ROW  numerical_value  -  returns  the  following
+meaning of a cursor's row on a screen.
+       65. COLUMN  numerical_value  - returns the following
+meaning of a cursor's column on a screen.
+       66.                                            COLOR
+number1_or_numerical_value1,number2_or_numerical_value2   -
+sets the   colours   of  a  foreground  and  a  background,
+accordingly. The both meanings must be the whole numbers in
+the diapason [0; 15].
+       67. OVERFLOW  ON   -   enables   an   event-trapping
+statement, when an overflow happens. Then, when it happens,
+the following programme isn't aborted by the interpretator:
+the last  one  just  sets  a  special  overflow's flag into
+"true" and returns a control back to program.  The  program
+is able to analyse dis flag then and reacts accordingly.
+       68. OVERFLOW  OFF  -  disables   an   event-trapping
+statement, when an overflow's up.  Then,  when it's up, the
+following programme's aborted by the interpretator,  and  a
+control is given back to the editing mode.
+       69. OVERFLOW - checks the  condition  of  a  special
+overflow's flag  and returns it to a flag of condition.  If
+it's "true",  then an overflow has happened.  This operator
+should be  used  only  after  "OVEFLOW  ON",  but not after
+"OVERFLOW OFF" or just as one without "OVERFLOW ON".
+       70. TIME - shows the following time.
+       71. PRINT ASCII numerical_value - outputs an ASCII's
+symbol, which a variable contains.
+       72. SEGMENT  DATA  number_or_numerical_value  - sets
+the following segment ([0;  65535], a whole number) for the
+future operators "PEEK" and "POKE".
+       73.                                             POKE
+number1_or_numerical_value1,number2_or_numerical_value2   -
+writes a  byte into a cell of the RAM.  Here it's had:  the
+first parameter is an offset,  the second one is an ASCII's
+code of the byte.
+       74. PEEK numerical_value1,number_or_numerical_value2
+- reads a RAM's cell into  the  variable,  pointed  in  the
+first parameter; the other one is an offset of the RAM.
+       75. KEYPRESSED [numerical_value] - sets  a  flag  of
+condition into  "true",  if  a symbol key has been pressed,
+into "false" otherwise.  If there has been  pointed  out  a
+numerical variable,  then  the  operator  also  returns  an
+ASCII-code of the pressed key into  the variable.
+       76. TEST numerical_value1,number_or_numerical_value2
+- tests  a bit - whether it is set or not - and then sets a
+flag of condition into "true",  if it's set,  into  "false"
+otherwise. The  first  parameter is the thing to be tested,
+the second parameter is a current bit's  number.  The  both
+parameters are  the  whole  numbers:  the first parameter's
+diapason is [0;  255],  the second parameter's diapason  is
+[0; 7].  If  there are the other numbers,  then an overflow
+occures.
+       77. SET  numerical_value1,number_or_numerical_value2
+- sets  the  pointed  out  bit.  The  characters   of   the
+parameters are the same, as with the command "TEST".
+       78.                                            UNSET
+numerical_value1,number_or_numerical_value2 -  discards the
+pointed out bit.  The characters of the parameters are  the
+same, as with the command "TEST".
+       79. REGISTER READ numerical_value,register - reads a
+register of  CPU  into a variable.  The user can use one of
+the following registers' names: AX, BX, CX, DX, SI, DI, BP,
+DS, ES.
+       80. REGISTER                                   WRITE
+register,number_or_numerical_value -   writes  the  meaning
+into a CPU's register.  See  about  the  registers  in  the
+command "REGISTER READ".
+       81. INTERRUPTION number_or_numerical_value  -  calls
+an interruption with a number in parameter. There must be a
+whole number in parameter in the diapason [0; 255], else an
+overflow occures.
+       82.                                              OUT
+number1_or_numerical_value1,number2_or_numerical_value2   -
+sends a byte into the port,  pointed as  parameter  1.  The
+port is  a  whole  number  in the diapason [0;  65535].  If
+there's another number, then an overflow will occur.
+       83. IN numerical_value1,number_or_numerical_value2 -
+reads the port into a variable. The read number is a  byte.
+The port is pointed in the second parameter.  See also  the
+command  "OUT",  because  the  command "IN"  has  the  same
+characters  with  the  ports  and bytes.
+       84. RND  numerical_value  -  returns  a  random real
+number (between 0 and 1) into the numerical value.
+       85. RESTORE number_or_numerical_value - points out a
+label with the operator "DATA",  that will be used  by  the
+operator "READ" in the future.
+       86. DATA  number1[,number2,number3,...]  -  contains
+the data  to  be used by the operator "READ".  Every label,
+which contains the operator "DATA", must have been declared
+by the  operator  "RESTORE",  before  it  is  used  by  the
+operator "READ".
+       87. READ numerical_value - reads one number from the
+declared operator "DATA" into the pointed variable.
+       88. SEGMENT  CODE number_or_numerical_value - points
+a segment,  where the  machine  code  will  be  loaded  and
+executed then by the operator "CODE".
+       89. OFFSET CODE number_or_numerical_value  -  points
+an offset,  where  the  machine  code  will  be  loaded and
+executed then by the operator "CODE".
+       90.                                             CODE
+number1_or_numerical_value1[,number2_or_numerical_value2,n-
+umber3_or_numerical_value3,...] - contains the machine code
+for the loading into the memory with a segment in  "SEGMENT
+CODE" and with an offset in "OFFSET CODE". These codes will
+be loaded and executed immediately.  Every value in  "CODE"
+is a whole number in the diapason [0; 255].
+       91. INPUTS  literal_value  -  stops  a  program  and
+waits, while a user enters a string.
+       92. CONCAT literal_value1,literal_value2 -  makes  a
+concatenation of  2 literal variables and then appropriates
+the result to the first literal variable.
+       93. CMPS  literal_value1=or>or<literal_value2 - does
+the same as "COMPARE", but with literal variables only.
+       94. CMPS  NOT  literal_value1=or>or<literal_value2 -
+does the same as "COMPARE NOT",  but with literal variables
+only.
+       95. PRINTS literal_value - outputs the meaning of  a
+literal variable on a screen  without  the  locating  of  a
+cursor on the next row.
+       96.                                              ASC
+numerical_value1,literal_value,number_or_numerical_value2 -
+returns an  ASCII-code  of  a symbol to the first parameter
+from the literal variable  in  the  second  parameter.  The
+third parameter  is  the  position  of  the  symbol  in the
+literal value.
+       97.                                              MID
+literal_value1,literal_value2,number1_or_numerical_value1,
+number2_or_numerical_value2 - "cuts out" a part of a string
+in the second literal variable,  beginning in  number1  and
+ending in number2, and appropriates it to the first literal
+value.
+       98. LEN  numerical_value,literal_value - returns the
+length of a literal value into a numerical value.
+       99. LETS  literal_value1,string_or_literal_value2  -
+does the same as the operator "LET",  but it works with the
+literal values only.
+       100. CHR  literal_value,number_or_numerical_value  -
+appropriates a symbol with the pointed  ASCII-code  in  the
+second parameter to the first parameter.
+       101. WRITES literal_value - outputs the meaning of a
+literal value  on a screen with the locating of a cursor on
+the next row.
+       102. ABSOLUTE  number_or_numerical_value - transfers
+control to  a  machine-language  procedure.  The  parameter
+contains an  offset  from the current data segment,  set by
+"SEGMENT DATA",  to the starting  location  of  the  called
+procedure. The  machine-language  procedure should have the
+assembly command "RetF" (machine code:  203) at the end  of
+its structure, because it could return control to the "Easy
+BASIC"'s programme then,  after it has executed everythin',
+it needed. Otherwise, the system can hang up.
+       103. ENVIRON literal_value1,string_or_literal_value2
+- interfaces  with MS-DOS to retrieve an environment string
+from the  MS-DOS  environment-string  table.   The   second
+parameter is   a   string   constant  or  variable  of  the
+environment string,  whose current value is to be  returned
+to the first parameter, that's as a literal variable.
+       104. MKI literal_value,numerical_value - converts an
+integer expression  in the diapason [0;  65535] to a string
+value.
+       105. CVI  numerical_value,literal_value - converts a
+two-byte string to a number.
+       106. STR  literal_value,numerical_value  - returns a
+string representation of the value of a numeric expression.
+       107. VAL numerical_value,literal_value - returns the
+numeric value of a string of digits.
+       108. HEX  literal_value,numerical_value  - returns a
+string, that  represents  the  hexadecimal  value  of   the
+decimal argument expression.
+       109. OCT literal_value,numerical_value -  returns  a
+string, that  represents  the  octal  value  of the decimal
+argument expression.
+       110. BIN  literal_value,numerical_value  - returns a
+string, that represents the binary  value  of  the  decimal
+argument expression.
+       111.                                            OUTW
+number1_or_numerical_value1,number2_or_numerical_value2   -
+sends a word into the port, pointed as parameter 1.     The
+characters are the same, as for the command  "OUT" (a  word
+is a two-byte unsigned number (the diapason [0; 65535])).
+       112. INW numerical_value1,number_or_numerical_value2
+- reads the port into a variable. The read number is a word.
+The  port  is  the whole number in the diapason  [0; 65535].
+See also the operator "OUTW", because these two command are
+connected to each other.
+
+              Operators, being used in a programme
+
+       1. PRINT (all types of this operator)
+       2. WRITE
+       3. CLS
+       4. KEY
+       5. TIME (with the parameter)
+       6. GOTO
+       7. YES-NO
+       8. NOP
+       9. SOUND
+       10. IF TRUE
+       11. IF FALSE
+       12. END
+       13. BEEP
+       14. LOCATE
+       15. GOSUB
+       16. RETURN
+       17. REM
+       18. LOOP
+       19. LOOPEND
+       20. LET
+       21. MUL
+       22. DIV
+       23. ADD
+       24. SUB
+       25. COMPARE
+       26. COMPARE NOT
+       27. PLAY
+       28. INPUT
+       29. SQR
+       30. SIN
+       31. COS
+       32. TAN
+       33. ABS
+       34. INT
+       35. EXP
+       36. INC
+       37. DEC
+       38. EVEN
+       39. ODD
+       40. MOD
+       41. SET TRUE
+       42. SET FALSE
+       43. NEG
+       44. NOT
+       45. PUSH
+       46. POP
+       47. DIVIDING
+       48. XCHG
+       49. ROW
+       50. COLUMN
+       51. COLOR
+       52. OVERFLOW ON
+       53. OVERFLOW OFF
+       54. OVERFLOW
+       55. PRINT ASCII
+       56. SEGMENT DATA
+       57. POKE
+       58. PEEK
+       59. KEYPRESSED
+       60. TEST
+       61. SET
+       62. UNSET
+       63. REGISTER READ
+       64. REGISTER WRITE
+       65. INTERRUPTION
+       66. OUT
+       67. IN
+       68. RND
+       69. RESTORE
+       70. DATA
+       71. READ
+       72. SEGMENT CODE
+       73. OFFSET CODE
+       74. CODE
+       75. INPUTS
+       76. CONCAT
+       77. CMPS
+       78. CMPS NOT
+       79. PRINTS
+       80. ASC
+       81. MID
+       82. LEN
+       83. LETS
+       84. CHR
+       85. WRITES
+       86. ABSOLUTE
+       87. ENVIRON
+       88. MKI
+       89. CVI
+       90. STR
+       91. VAL
+       92. HEX
+       93. OCT
+       94. BIN
+       95. OUTW
+       96. INW
+
+           Operators, being used in the editing mode
+
+       1. TIME (without the parameter)
+       2. LIST
+       3. CLEAR
+       4. RUN
+       5. SHOW
+       6. LINE
+       7. DATE
+       8. LOAD
+       9. SAVE
+       10. DIR
+       11. EXIT
+       12. DEL
+       13. MEM
+
+          Operator, being used in reading of the files
+
+       LABEL
+
+                       The used variables
+
+       There are 26 numerical variables,  which a programme
+can use  openly.  They  are named by the Latin letters from
+"A" to "Z":  "A",  "B",  "C",  "D", "E", "F", "G", etc. The
+user points  their  names  in  the  operators,  where  it's
+needed, when he is writing a  program.  If  he  points  the
+other names of variables,  an error occures. Every variable
+takes 8 bytes of memory for itself. It is of a real type.
+       There are also 26 hidden variables, and they have no
+names for themselves.  They can  be  used  by  a  programme
+indirectly. They are used in the operators "PUSH" and "POP"
+for the storing and restoring of the variables,  which  the
+programme uses openly.
+       There are also the other hidden variables (a flag of
+condition, an overflow flag, etc.). The programme uses them
+indirectly too.
+       The program  can openly use 4 literal variables too.
+They are named so: st1, st2, st3 and st4.
+
+                   Some limits to "Easy BASIC"
+
+       The interpretator "Easy BASIC" has  some  limits  in
+its using.
+       1. It has only 26 numerical variables,  that can  be
+used openly,  and  every  variable takes 8 bytes of memory.
+They are lettered from "A" to "Z".  It also has  4  literal
+variables (st1, st2, st3, st4) for the open using.
+       2. The  diapason  of  the  used   openly   numerical
+variables is  the  following:  they  are  real  numbers  in
+[-1.79769313486231D+308; 1.79769313486231D+308].
+       3. There're 9 registers of a CPU (AX,  BX,  CX,  DX,
+SI, DI,  BP,  DS,  ES),  and they all can be used only in 2
+commands: "REGISTER READ" and "REGISTER WRITE".
+       4. The  diapason  of  the  used  numbers  in   CPU's
+registers is  the  following:  they're whole numbers in [0;
+65535].
+       5. The diapason of the used numbers in  segments  is
+the same, as in CPU's registers.
+       6. The  maximum  length  of  a  command  line  in  a
+programme is 255 symbols.
+       7. "Easy BASIC" doesn't work directly with the  file
+system and  graphic  screens.  But  they  all  can  be used
+indirectly by the interruptions, for example.
+       8. There  can  be  placed  only  one  operator  in a
+command line,  but no more else, thereupon, no colon can be
+used for several operators.
+       9. The user should not  number  the  command  lines,
+when he's  writing  a programme,  as he should do it in the
+other some versions of "BASIC":  the interpretator will  do
+it itself. He mustn't do it, else an error will occur.
+       10. The maximum number of the used command lines  is
+5000. Therefore,  a  programme  should work only with them,
+and never direct to the other numbers, which are not in the
+interpretator. Otherwise, an error will occur.
+
+           The kinds of running of the interpretator
+
+       You can  run  the  interpretator  with a file in the
+parameter or without it either.  If it's run with the file,
+the last one will be executed immediately.
+
+                           About...
+
+       It is  the  only  version of the interpretator "Easy
+BASIC", written  by  Efremov  A.  V.  There  are  no  other
+versions of it from this author.  It has been  written  for
+the Russians  in  Russia,  but  you  can't  use the Russian
+letters in the editing mode, when you're writing somethin'.
+
+                           P. S.
+
+       I wish U a happy fuckin' using of dis  motherfucking
+program, that  sucks.  Don't forget,  that it's a freeware,
+and if you gonna sell it to  somebody  without  my  askin',
+I'll kick your ass, dog.
+       See ya later! Good-by and fuck you, user!..
+                  Yours faithfully Efremov Artem.
+
+                                     Efremov A. V.
+                                Russia, Novosibirsk, 2002

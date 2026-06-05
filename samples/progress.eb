@@ -1,0 +1,65 @@
+REM Progress
+OVERFLOW ON
+LET A,100
+LET B,14
+OVERFLOW
+IF TRUE 62
+INT A
+INT B
+CLS
+COMPARE A<0
+IF TRUE 62
+COMPARE B<1
+IF TRUE 62
+COMPARE B>79
+IF TRUE 62
+PRINT "This sample demonstrates a changeable graph, which shows the progress."
+PRINT "The initial data are given in the variables A and B. You can change them."
+PRINT "All rights belong to Efremov A. V. (C)"
+KEY
+CLS
+PUSH B
+INC B
+LOCATE 12,B
+PRINT 179
+POP B
+PUSH A
+INC A
+LOOP A
+POP A
+PUSH C
+LET C,-1
+INC C
+LOCATE 11,1
+PRINT "Progress: "
+PUSH D
+LET D,C
+MUL D,100
+DIV D,A
+INT D
+PRINT D
+PRINT "%."
+LOCATE 12,1
+LET D,C
+MUL D,B
+DIV D,A
+INT D
+PUSH E
+LET E,0
+INC E
+COMPARE E>D
+IF TRUE 54
+PRINT 219
+GOTO 49
+POP E
+POP D
+TIME 0.03
+LOOPEND 32
+POP C
+KEY
+CLS
+END
+PRINT "Error in the variable!"
+PRINT 13
+BEEP
+GOTO 61
